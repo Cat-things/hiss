@@ -70,6 +70,7 @@ These integrations are experimental. See the [adapter guide](adapters/README.md)
 | --- | --- | --- |
 | [Unity](adapters/unity) | UPM package and desktop signing hook | Build checks, debugger, protected values, drift |
 | [Godot 4.5](adapters/godot) | Rust GDExtension and GDScript autoload | Build checks, debugger, protected integer resource |
+| [Pygame and pygame-ce](adapters/README.md#pygame) | Python module using ctypes and `Clock.tick()` | Build checks, debugger, protected values, drift |
 | [TurboWarp and PenguinMod](adapters/turbowarp) | JavaScript module and reporter block | Signed assets supplied by the packager |
 | [GameMaker](adapters/gamemaker) | Windows DLL and GML functions | Build checks and debugger |
 | [Unreal Engine](adapters/unreal) | Win64 game instance subsystem | Blueprint nodes for build checks and debugger |

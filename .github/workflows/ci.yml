@@ -21,10 +21,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
-      - run: python -m pip install cryptography
+      - run: python -m pip install cryptography pygame
       - run: cargo test --locked
       - run: cargo build --release --locked
       - run: python -m unittest discover -s core/tests/e2e -v
+      - run: python -m unittest discover -s adapters/pygame -v
       - run: node --test server/test.mjs adapters/tests/web.mjs
       - run: dotnet build adapters/tests
       - shell: bash

@@ -33,6 +33,37 @@ Use a real filesystem path with `Hiss.verify_build(root, key)`. The verifier can
 
 For Godot .NET you can instead copy [HissMonitor.cs](godot/HissMonitor.cs) and [Hiss.cs](unity/Runtime/Hiss.cs) into the project, deploy the native core next to the executable and autoload the monitor.
 
+## Pygame
+
+Copy [hiss_pygame.py](pygame/hiss_pygame.py) and the matching native library into the same directory as your game script. The adapter works with pygame and pygame-ce. If you keep the library elsewhere, pass its directory to `Hiss`.
+
+```python
+import pygame
+from hiss_pygame import Hiss, Drift
+
+pygame.display.init()
+screen = pygame.display.set_mode((640, 360))
+clock = pygame.time.Clock()
+with Hiss() as game:
+    score = game.protect(0)
+    while True:
+        status = game.tick(clock.tick(60))
+        if status not in (Drift.WARMUP, Drift.OK):
+            print(status.name)
+        if any(event.type == pygame.QUIT for event in pygame.event.get()):
+            break
+        score.value += 1
+        pygame.display.set_caption(f"Frames: {score.value}")
+        pygame.display.flip()
+pygame.quit()
+```
+
+Pass the raw milliseconds from your existing clock once per frame. Create protected integers or floats once and update their `.value` on the game thread. The context releases all handles on exit.
+
+Use `game.verify("assets", public_key_hex)` on a signed asset folder before loading it. It returns a `Build` bitmask and raises `HissError` on verification errors, including invalid signatures. `game.debugger_present()` returns a boolean or `None` if unsupported.
+
+After building the release binaries, run `python -m unittest discover -s adapters/pygame -v` with either pygame distribution installed.
+
 ## TurboWarp and PenguinMod
 
 Sign the folder containing the unpacked project and assets. Run the module in a trusted bootstrap with Web Crypto Ed25519 support before loading those assets. Provide the Scratch extension API explicitly.
