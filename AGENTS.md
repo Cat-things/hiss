@@ -38,3 +38,7 @@ roadmap. Repo: github.com/Cat-things/hiss.
 - Protected values: restoring an old byte snapshot ("freezing") passes the checksum
 - Speedhack: a hook that slows or speeds every clock equally is invisible in-process; the server must time heartbeats
 - Debugger check: Windows and Linux only; Linux path has no real-tracer test yet
+
+## Git workflow
+
+After the required checks pass, automatically commit and push major changes to the current branch on origin. Include only files relevant to the task. Never force-push.
