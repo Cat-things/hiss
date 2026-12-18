@@ -1,0 +1,57 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: python -m pip install cryptography
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: python -m unittest discover -s core/tests/e2e -v
+      - run: node --test server/test.mjs adapters/tests/web.mjs
+      - run: dotnet build adapters/tests
+      - shell: bash
+        run: |
+          shopt -s nullglob
+          cp target/release/*hiss_core.{dll,so,dylib} adapters/tests/bin/Debug/net9.0/
+          dotnet adapters/tests/bin/Debug/net9.0/Smoke.dll
+      - run: cargo build --locked --manifest-path adapters/godot/Cargo.toml
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        run: |
+          cl /Icore/include /LD adapters/gamemaker/bridge.c target/release/hiss_core.dll.lib /Fetarget/release/hiss_gm.dll
+          python adapters/tests/native.py
+      - if: runner.os == 'Linux'
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.5.1
+          use-dotnet: false
+          include-templates: false
+      - if: runner.os == 'Linux'
+        working-directory: adapters/godot
+        run: |
+          mkdir -p bin .godot
+          cp target/debug/libhiss_godot.so bin/
+          echo 'res://hiss.gdextension' > .godot/extension_list.cfg
+          godot --headless --script test.gd --quit-after 2
+          cd ../..
+          cc -Icore/include adapters/c/example.c -Ltarget/release -lhiss_core -o target/example
+          LD_LIBRARY_PATH=target/release ./target/example

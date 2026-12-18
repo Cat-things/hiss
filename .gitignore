@@ -53,3 +53,13 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+/target
+*.key
+*.key.pub
+
+__pycache__/
+/adapters/tests/bin/
+/adapters/tests/obj/
+adapters/godot/target/
+adapters/godot/.godot/

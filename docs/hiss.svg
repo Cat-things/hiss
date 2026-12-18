@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 296" role="img" aria-label="Hiss">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#233539"/>
+    </pattern>
+    <linearGradient id="mint" x2=".3" y2="1">
+      <stop stop-color="#ceff70"/><stop offset="1" stop-color="#41ecad"/>
+    </linearGradient>
+    <path id="s" d="M0 24 24 0H132V32H38V53H110L132 75V116L108 140H0V108H94V86H22L0 64Z"/>
+  </defs>
+  <rect width="1120" height="296" rx="18" fill="#091418"/>
+  <rect width="1120" height="296" rx="18" fill="url(#grid)" opacity=".55"/>
+  <g stroke="#618380" stroke-width="2">
+    <path d="M42 34h18m-9-9v18m1009-9h18m-9-9v18M42 262h18m-9-9v18m1009-9h18m-9-9v18"/>
+  </g>
+  <g transform="translate(152 42)">
+    <path fill="url(#mint)" d="M12 164h123l-48-36-16-30V55L109 12h72l36 30v29h-78l59 50 14 26v28l-29 26H50Z"/>
+    <path fill="#091418" d="m151 33 32 7-11 12h-9Z"/>
+    <path fill="#fff" d="M189 71h17l-9 19Z"/>
+    <path fill="none" stroke="#ff737f" stroke-width="5" d="M216 81h26l16-10m-16 10 16 10"/>
+    <path fill="none" stroke="#41ecad" stroke-width="9" d="M23 91h28m-11 27h20"/>
+  </g>
+  <g transform="translate(478 78) skewX(-9)" fill="#effff6">
+    <path d="M0 0H38V53H91V0H129V140H91V86H38V140H0Z"/>
+    <path d="M149 0h38v140h-38Z"/>
+    <use href="#s" x="207"/><use href="#s" x="357"/>
+  </g>
+</svg>
