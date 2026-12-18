@@ -26,6 +26,8 @@ jobs:
       - run: cargo build --release --locked
       - run: python -m unittest discover -s core/tests/e2e -v
       - run: python -m unittest discover -s adapters/pygame -v
+      - run: python -m pip install .
+      - run: python -I adapters/tests/installed.py
       - run: node --test server/test.mjs adapters/tests/web.mjs
       - run: dotnet build adapters/tests
       - shell: bash

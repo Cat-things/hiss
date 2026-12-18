@@ -63,3 +63,7 @@ __pycache__/
 /adapters/tests/obj/
 adapters/godot/target/
 adapters/godot/.godot/
+
+/build/
+/dist/
+*.egg-info/

@@ -35,7 +35,9 @@ For Godot .NET you can instead copy [HissMonitor.cs](godot/HissMonitor.cs) and [
 
 ## Pygame
 
-Copy [hiss_pygame.py](pygame/hiss_pygame.py) and the matching native library into the same directory as your game script. The adapter works with pygame and pygame-ce. If you keep the library elsewhere, pass its directory to `Hiss`.
+Install the Python package from the repository root with `python -m pip install .` using Python 3.10+ and Rust. Alternatively, install a matching wheel with `python -m pip install path/to/package.whl`. Wheels bundle the native library. Install either pygame or pygame-ce separately.
+
+The distribution name is `hiss-anticheat`. Import it as `hiss_pygame`. The default `Hiss()` loads the bundled library. Pass a directory to override its location.
 
 ```python
 import pygame

@@ -23,6 +23,8 @@ Hiss lets you sign a game build, spot files that changed after release, and chec
 
 ## Quickstart
 
+**Using pygame?** Install the Python package from this checkout with `python -m pip install .` and follow the [pygame guide](adapters/README.md#pygame). Building from source needs Rust. Prebuilt wheels include the native library.
+
 With stable Rust installed, run this from the repository root in a fresh checkout. The sample uses a throwaway game folder so you can see exactly what Hiss catches.
 
 ```sh

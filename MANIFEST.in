@@ -1,0 +1,5 @@
+include Cargo.toml Cargo.lock
+include core/Cargo.toml core/build.rs core/include/hiss.h
+recursive-include core/src *.rs *.c
+include cli/Cargo.toml cli/src/main.rs
+include adapters/pygame/README.md
