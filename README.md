@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
+  <a href="https://github.com/Cat-things/hiss/wiki">Wiki</a> ·
   <a href="#sign-and-verify-a-build">Signing CLI</a> ·
   <a href="#engine-support">Engines</a> ·
   <a href="core/include/hiss.h">C API</a> ·
@@ -22,6 +23,8 @@
 </p>
 
 Hiss lets you sign a game build, spot files that changed after release, and check for suspicious behavior while the game runs. The Rust core runs inside your game. It needs no kernel driver and makes no network requests.
+
+The [developer guide](docs/wiki/Home.md) walks through signing a build, connecting each engine, testing heartbeats and diagnosing failed checks.
 
 ## Quickstart
 
