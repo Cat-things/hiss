@@ -35,7 +35,13 @@ For Godot .NET you can instead copy [HissMonitor.cs](godot/HissMonitor.cs) and [
 
 ## Pygame
 
-Install the Python package from the repository root with `python -m pip install .` using Python 3.10+ and Rust. Alternatively, install a matching wheel with `python -m pip install path/to/package.whl`. Wheels bundle the native library. Install either pygame or pygame-ce separately.
+With Python 3.10+, install [Hiss from PyPI](https://pypi.org/project/hiss-anticheat/) alongside pygame or pygame-ce.
+
+```sh
+python -m pip install hiss-anticheat
+```
+
+Wheels bundle the native library. To build from a checkout, install Rust and run `python -m pip install .` from the repository root.
 
 The distribution name is `hiss-anticheat`. Import it as `hiss_pygame`. The default `Hiss()` loads the bundled library. Pass a directory to override its location.
 

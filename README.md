@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Cat-things/hiss/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Cat-things/hiss/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://pypi.org/project/hiss-anticheat/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/hiss-anticheat?style=flat-square&amp;color=41ecad&amp;labelColor=132529"></a>
   <img alt="Stage: experimental" src="https://img.shields.io/badge/stage-experimental-ceff70?style=flat-square&amp;labelColor=132529">
   <a href="core/include/hiss.h"><img alt="Rust with C ABI" src="https://img.shields.io/badge/Rust-C_ABI-41ecad?style=flat-square&amp;labelColor=132529"></a>
   <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-effff6?style=flat-square&amp;labelColor=132529"></a>
@@ -13,6 +14,7 @@
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
+  <a href="#sign-and-verify-a-build">Signing CLI</a> ·
   <a href="#engine-support">Engines</a> ·
   <a href="core/include/hiss.h">C API</a> ·
   <a href="server/README.md">Heartbeat protocol</a> ·
@@ -23,7 +25,30 @@ Hiss lets you sign a game build, spot files that changed after release, and chec
 
 ## Quickstart
 
-**Using pygame?** Install the Python package from this checkout with `python -m pip install .` and follow the [pygame guide](adapters/README.md#pygame). Building from source needs Rust. Prebuilt wheels include the native library.
+### Python and pygame
+
+Install [hiss-anticheat from PyPI](https://pypi.org/project/hiss-anticheat/) with Python 3.10 or newer. Prebuilt wheels include the native library. If pip builds from source, you'll need Rust and a native linker.
+
+```sh
+python -m pip install hiss-anticheat
+```
+
+Try a protected score without opening a game window.
+
+```python
+from hiss_pygame import Hiss
+
+with Hiss() as game:
+    score = game.protect(100)
+    score.value += 25
+    print(score.value)  # 125
+```
+
+Already using pygame or pygame-ce? The [game loop example](adapters/README.md#pygame) shows how to check clock drift with `Clock.tick()`.
+
+### Sign and verify a build
+
+The signing CLI is a separate Rust tool.
 
 With stable Rust installed, run this from the repository root in a fresh checkout. The sample uses a throwaway game folder so you can see exactly what Hiss catches.
 

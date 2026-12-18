@@ -2,7 +2,13 @@
 
 Hiss provides build integrity checks, protected numbers, debugger status and clock drift detection for pygame and pygame-ce. It runs in user space and makes no network requests.
 
-Install `hiss-anticheat` alongside your preferred pygame distribution. Platform wheels include the Rust library. Building from source requires Cargo and a native linker.
+Install [Hiss from PyPI](https://pypi.org/project/hiss-anticheat/) with Python 3.10+ alongside your preferred pygame distribution. Platform wheels include the Rust library. Building from source requires Cargo and a native linker.
+
+```sh
+python -m pip install hiss-anticheat
+```
+
+Pass the elapsed milliseconds from your pygame clock to Hiss once per frame.
 
 ```python
 import pygame
